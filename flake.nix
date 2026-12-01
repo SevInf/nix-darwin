@@ -40,6 +40,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
 
               users.sevinf = ./home/common.nix;
             };
@@ -65,6 +66,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
               users.sevinf = ./home/common.nix;
             };
           }
@@ -87,6 +89,7 @@
         packages.tuicr-herdr = pkgs.callPackage ./packages/tuicr-herdr {
           inherit (unstable) herdr tuicr;
         };
+        packages.code-explain-nvim = pkgs.callPackage ./packages/code-explain-nvim { };
       });
 
 }

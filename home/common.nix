@@ -21,6 +21,8 @@ in
     ];
 
     file = {
+      ".agents/skills/code-walkthrough".source = ../files/skills/code-walkthrough;
+      ".claude/skills/code-walkthrough".source = ../files/skills/code-walkthrough;
       ".claude/CLAUDE.md".source = ../files/AGENTS.md;
       ".codex/AGENTS.md".source = ../files/AGENTS.md;
       ".config/AGENTS.md".source = ../files/AGENTS.md;

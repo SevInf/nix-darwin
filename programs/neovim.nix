@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   programs.neovim = {
@@ -43,6 +43,7 @@
     '';
     plugins = with pkgs.vimPlugins; [
       nvim-web-devicons
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.code-explain-nvim
       {
         plugin = nvim-treesitter.withAllGrammars;
         type = "lua";
