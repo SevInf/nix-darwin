@@ -20,7 +20,7 @@ Do the following steps:
    - uncommitted changes: `git diff HEAD`
 
    If it is unclear which of these the operator means, ask.
-3. Split the diff into chunks and order them so the change reads as a story: start from entry points and public interfaces, then move down to implementation details.
+3. Split the diff into chunks and order them so the change reads as a story: start from entry points and public interfaces, then move down to implementation details. When the change includes tests, it often helps to show the test chunks for a piece of implementation right after that implementation instead of grouping all tests at the end.
 
    A chunk is one step of the change: code that does one thing and can be explained in a short paragraph without pointing at its parts. Size limits:
    - Aim for 5–20 lines. Over 30 lines is almost always more than one step.

@@ -33,6 +33,23 @@ local function clear_highlights()
   end
 end
 
+local saved_relativenumber
+
+local function disable_relativenumber()
+  if not saved_relativenumber then
+    local win = vim.api.nvim_get_current_win()
+    saved_relativenumber = { win = win, value = vim.wo[win].relativenumber }
+  end
+  vim.wo.relativenumber = false
+end
+
+local function restore_relativenumber()
+  if saved_relativenumber and vim.api.nvim_win_is_valid(saved_relativenumber.win) then
+    vim.wo[saved_relativenumber.win].relativenumber = saved_relativenumber.value
+  end
+  saved_relativenumber = nil
+end
+
 local function parse_args(args)
   local file, start, finish = args:match("^%s*(.-)%s+(%d+)%s+(%d+)%s*$")
   if not file or file == "" then
@@ -84,6 +101,7 @@ vim.api.nvim_create_user_command("CodeExplain", function(opts)
     return
   end
   clear_highlights()
+  disable_relativenumber()
 
   local buf = vim.api.nvim_get_current_buf()
   local line_count = vim.api.nvim_buf_line_count(buf)
@@ -96,4 +114,7 @@ vim.api.nvim_create_user_command("CodeExplain", function(opts)
   scroll_to(start, finish)
 end, { nargs = "+", complete = "file" })
 
-vim.api.nvim_create_user_command("CodeExplainClear", clear_highlights, { nargs = 0 })
+vim.api.nvim_create_user_command("CodeExplainClear", function()
+  clear_highlights()
+  restore_relativenumber()
+end, { nargs = 0 })
