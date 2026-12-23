@@ -53,9 +53,8 @@
       "signal"
       "1password"
       "slack"
-      "ghostty"
+      "rex-app"
       "orbstack"
-      "herdr-app"
     ];
 
     masApps = {
