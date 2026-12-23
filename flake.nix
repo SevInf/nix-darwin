@@ -22,9 +22,19 @@
         url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
         inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    homebrew-core = {
+      url = "github:homebrew/homebrew-core";
+      flake = false;
+    };
+    homebrew-cask = {
+      url = "github:homebrew/homebrew-cask";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, nixpkgs-unstable, home-manager, nixos-lima, flake-utils, rex }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, nixpkgs-unstable, home-manager, nixos-lima, flake-utils, rex, nix-homebrew, homebrew-core, homebrew-cask}:
     let
       supportedSystems = nixpkgs.lib.remove "x86_64-darwin" flake-utils.lib.defaultSystems;
     in
@@ -43,6 +53,22 @@
               extraSpecialArgs = { inherit inputs; };
 
               users.sevinf = ./home/common.nix;
+            };
+          }
+          nix-homebrew.darwinModules.nix-homebrew
+          {
+            nix-homebrew = {
+              enable = true;
+              enableRosetta = true;
+              user = "sevinf";
+              autoMigrate = true;
+
+              taps = {
+                "homebrew/homebrew-core" = homebrew-core;
+                "homebrew/homebrew-cask" = homebrew-cask;
+              };
+
+              mutableTaps = false;
             };
           }
         ];
