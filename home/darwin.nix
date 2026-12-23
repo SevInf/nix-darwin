@@ -5,6 +5,7 @@ in
 {
   imports = [
     ../programs/ghostty.nix
+    ../programs/rex.nix
   ];
 
   home = {

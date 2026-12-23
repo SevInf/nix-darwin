@@ -27,6 +27,7 @@ in
       ".codex/AGENTS.md".source = ../files/AGENTS.md;
       ".config/AGENTS.md".source = ../files/AGENTS.md;
       ".config/herdr/config.toml".source = ../files/herdr/config.toml;
+      ".config/rex/init.lua".source = ../files/rex/init.lua;
       ".config/tuicr/config.toml".source = ../files/tuicr/config.toml;
       ".pi/agent/AGENTS.md".source = ../files/AGENTS.md;
     };
