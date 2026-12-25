@@ -77,7 +77,7 @@
         "/Applications/Telegram.app"
         "/Applications/Signal.app"
         "/Applications/WhatsApp.app"
-        "/Applications/Ghostty.app"
+        "/Applications/Rex.app"
         "/System/Applications/Music.app"
         "/System/Applications/Reminders.app"
       ];

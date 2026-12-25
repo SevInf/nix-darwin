@@ -40,13 +40,14 @@
         underline = true,
         severity_sort = true,
       })
+
+      vim.lsp.inlay_hint.enable(true)
     '';
     plugins = with pkgs.vimPlugins; [
       nvim-web-devicons
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.code-explain-nvim
       {
         plugin = nvim-treesitter.withAllGrammars;
-        type = "lua";
         config = ''
           vim.api.nvim_create_autocmd("FileType", {
             group = vim.api.nvim_create_augroup("TreesitterHighlight", { clear = true }),
@@ -59,17 +60,14 @@
       }
       {
         plugin = nvim-autopairs;
-        type = "lua";
         config = "require('nvim-autopairs').setup {}";
       }
       {
         plugin = indent-blankline-nvim;
-        type = "lua";
         config = "require('ibl').setup()";
       }
       {
         plugin = lualine-nvim;
-        type = "lua";
         config = "require('lualine').setup()";
       }
       {
@@ -79,10 +77,9 @@
       }
       {
         plugin = blink-cmp;
-        type = "lua";
         config = ''
           require("blink.cmp").setup({
-            keymap = { preset = "super-tab" },
+            keymap = { preset = "enter" },
             signature = {
               enabled = true,
               window = { border = "rounded" },
@@ -105,39 +102,47 @@
       }
       {
         plugin = nvim-lspconfig;
-        type = "lua";
         config = ''
-          vim.lsp.config("ts_ls", {
-            capabilities = require("blink.cmp").get_lsp_capabilities(),
+          vim.lsp.enable({ "tsc", "cssls", "rust_analyzer" })
+        '';
+      }
+      {
+        plugin = conform-nvim;
+        config = ''
+           require("conform").setup({
+             formatters_by_ft = {
+               rust = { "rustfmt" },
+               nix = { "nixfmt" },
+             },
+             format_on_save = {
+               timeout_ms = 500,
+               lsp_format = "fallback",
+             },
           })
-
-          vim.lsp.enable({ "ts_ls", "rust_analyzer" })
         '';
       }
       {
         plugin = nvim-tree-lua;
-        type = "lua";
         config = "require('nvim-tree').setup()";
       }
       {
         plugin = bufferline-nvim;
-        type = "lua";
         config = "require('bufferline').setup{}";
       }
       {
         plugin = render-markdown-nvim;
-        type = "lua";
         config = ''
-        require('render-markdown').setup({
-            enabled = true,
-        })
+          require('render-markdown').setup({
+              enabled = true,
+          })
         '';
       }
     ];
     extraPackages = with pkgs; [
+      nixfmt
       typescript
-      typescript-language-server
       rust-analyzer
+      vscode-css-languageserver
     ];
   };
 }
