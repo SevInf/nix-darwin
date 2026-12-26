@@ -19,8 +19,8 @@
       inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
     };
     rex = {
-        url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
@@ -34,7 +34,20 @@
     };
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, nixpkgs-unstable, home-manager, nixos-lima, flake-utils, rex, nix-homebrew, homebrew-core, homebrew-cask}:
+  outputs =
+    inputs@{
+      self,
+      nix-darwin,
+      nixpkgs,
+      nixpkgs-unstable,
+      home-manager,
+      nixos-lima,
+      flake-utils,
+      rex,
+      nix-homebrew,
+      homebrew-core,
+      homebrew-cask,
+    }:
     let
       supportedSystems = nixpkgs.lib.remove "x86_64-darwin" flake-utils.lib.defaultSystems;
     in
@@ -76,6 +89,7 @@
           inherit inputs;
           unstable = import nixpkgs-unstable {
             system = "aarch64-darwin";
+            config.allowUnfree = true;
           };
         };
       };
@@ -106,7 +120,9 @@
         };
 
       };
-    } // flake-utils.lib.eachSystem supportedSystems (system:
+    }
+    // flake-utils.lib.eachSystem supportedSystems (
+      system:
       let
         pkgs = import nixpkgs { inherit system; };
         unstable = import nixpkgs-unstable { inherit system; };
@@ -116,6 +132,7 @@
           inherit (unstable) herdr tuicr;
         };
         packages.code-explain-nvim = pkgs.callPackage ./packages/code-explain-nvim { };
-      });
+      }
+    );
 
 }

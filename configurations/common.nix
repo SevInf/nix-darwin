@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, unstable, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -16,8 +16,8 @@
     eza
     ripgrep
     lsof
+    unstable.claude-code
   ];
-
 
   nix.package = pkgs.nix;
 

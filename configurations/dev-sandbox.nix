@@ -1,4 +1,10 @@
-{ pkgs, unstable, lib, inputs, ... }:
+{
+  pkgs,
+  unstable,
+  lib,
+  inputs,
+  ...
+}:
 {
   users.users.sevinf = {
     group = "sevinf";
@@ -25,7 +31,6 @@
     unstable.herdr
     unstable.tuicr
     inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.tuicr-herdr
-    unstable.claude-code
     unstable.pi-coding-agent
   ];
 
@@ -49,7 +54,11 @@
     device = "/dev/disk/by-label/nixos";
     autoResize = true;
     fsType = "ext4";
-    options = [ "noatime" "nodiratime" "discard" ];
+    options = [
+      "noatime"
+      "nodiratime"
+      "discard"
+    ];
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
