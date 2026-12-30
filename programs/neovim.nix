@@ -9,6 +9,7 @@
     initLua = ''
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
+      vim.g.mapleader = ','
       vim.opt.number = true
       vim.opt.relativenumber = true
       vim.opt.tabstop = 4
@@ -135,6 +136,29 @@
           require('render-markdown').setup({
               enabled = true,
           })
+        '';
+      }
+      {
+        plugin = telescope-nvim;
+        config = ''
+          require('telescope').setup({})
+          local builtin = require("telescope.builtin")
+          vim.keymap.set("n", "<leader>ff", builtin.find_files)
+          vim.keymap.set("n", "<leader>fg", builtin.live_grep)
+          vim.keymap.set("n", "<leader>fs", builtin.lsp_dynamic_workspace_symbols)
+        '';
+      }
+      {
+        plugin = trouble-nvim;
+        config = ''
+          require('trouble').setup({
+            modes = {
+                diagnostics = {
+                    auto_open = true,
+                    auto_close = true,
+                }
+            }
+          });
         '';
       }
     ];
