@@ -46,8 +46,8 @@
       ".netrwhist"
       "*~"
       ".idea"
-      ".lvimrc"
       "*.code-workspace"
+      ".nvim.lua"
     ];
   };
 }

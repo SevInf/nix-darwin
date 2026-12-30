@@ -19,6 +19,7 @@
       vim.opt.smartindent = true
       vim.opt.clipboard = 'unnamed'
       vim.opt.termguicolors = true
+      vim.opt.exrc = true
       local vimrc_group = vim.api.nvim_create_augroup('vimrc', { clear = true })
 
       function enable_spellcheck(file_type)
