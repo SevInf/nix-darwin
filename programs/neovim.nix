@@ -6,7 +6,7 @@
     withRuby = false;
     withPython3 = true;
 
-    initLua = ''
+    initLua = /* lua */ ''
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
       vim.g.mapleader = ','
@@ -49,7 +49,7 @@
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.code-explain-nvim
       {
         plugin = nvim-treesitter.withAllGrammars;
-        config = ''
+        config = /* lua */ ''
           vim.api.nvim_create_autocmd("FileType", {
             group = vim.api.nvim_create_augroup("TreesitterHighlight", { clear = true }),
             pattern = "*",
@@ -61,15 +61,15 @@
       }
       {
         plugin = nvim-autopairs;
-        config = "require('nvim-autopairs').setup {}";
+        config = /* lua */ "require('nvim-autopairs').setup {}";
       }
       {
         plugin = indent-blankline-nvim;
-        config = "require('ibl').setup()";
+        config = /* lua */ "require('ibl').setup()";
       }
       {
         plugin = lualine-nvim;
-        config = "require('lualine').setup()";
+        config = /* lua */ "require('lualine').setup()";
       }
       {
         plugin = onedarkpro-nvim;
@@ -78,7 +78,7 @@
       }
       {
         plugin = blink-cmp;
-        config = ''
+        config = /* lua */ ''
           require("blink.cmp").setup({
             keymap = { preset = "enter" },
             signature = {
@@ -103,13 +103,13 @@
       }
       {
         plugin = nvim-lspconfig;
-        config = ''
+        config = /* lua */ ''
           vim.lsp.enable({ "tsc", "cssls", "rust_analyzer" })
         '';
       }
       {
         plugin = conform-nvim;
-        config = ''
+        config = /* lua */ ''
            require("conform").setup({
              formatters_by_ft = {
                rust = { "rustfmt" },
@@ -124,15 +124,15 @@
       }
       {
         plugin = nvim-tree-lua;
-        config = "require('nvim-tree').setup()";
+        config = /* lua */ "require('nvim-tree').setup()";
       }
       {
         plugin = bufferline-nvim;
-        config = "require('bufferline').setup{}";
+        config = /* lua */ "require('bufferline').setup{}";
       }
       {
         plugin = render-markdown-nvim;
-        config = ''
+        config = /* lua */ ''
           require('render-markdown').setup({
               enabled = true,
           })
@@ -140,7 +140,7 @@
       }
       {
         plugin = telescope-nvim;
-        config = ''
+        config = /* lua */ ''
           require('telescope').setup({})
           local builtin = require("telescope.builtin")
           vim.keymap.set("n", "<leader>ff", builtin.find_files)
@@ -150,7 +150,7 @@
       }
       {
         plugin = trouble-nvim;
-        config = ''
+        config = /* lua */ ''
           require('trouble').setup({
             modes = {
                 diagnostics = {
